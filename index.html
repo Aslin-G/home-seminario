@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Principal - Seminario de Investigación I (Uniguajira)</title>
+    <style>
+        /* =========================================
+           VARIABLES DE DISEÑO - UNIGUAJIRA OFICIAL
+           ========================================= */
+        :root {
+            /* Colores Institucionales Exactos Uniguajira */
+            --color-uni-turquesa: #009CA6; /* Turquesa / Cian */
+            --color-uni-mostaza: #F2A900;  /* Amarillo mostaza / Dorado */
+            --color-uni-coral: #E3524B;    /* Rojo coral / Naranja rojizo */
+            --color-uni-negro: #1A1A1A;    /* Negro contornos/textos fuertes */
+            
+            --color-fondo: #f9fbfd;
+            --color-blanco: #ffffff;
+            --color-texto: #333333;
+            
+            /* Colores de las Unidades (Adaptados a la paleta institucional) */
+            --color-u1: #009CA6; /* Turquesa */
+            --color-u2: #F2A900; /* Mostaza */
+            --color-u3: #E3524B; /* Coral */
+            --color-u4: #007A82; /* Turquesa oscuro */
+            --color-u5: #C8463F; /* Coral oscuro */
+            
+            --sombra-suave: 0 8px 20px rgba(0, 0, 0, 0.06);
+            --sombra-fuerte: 0 15px 35px rgba(0, 156, 166, 0.15); /* Sombra con tinte turquesa */
+            --borde-radio: 20px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Times New Roman', Times, serif; 
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            margin: 0; padding: 0; min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* =========================================
+           ANIMACIONES DINÁMICAS
+           ========================================= */
+        @keyframes fadeInDown { 
+            from { opacity: 0; transform: translateY(40px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        @keyframes float { 
+            0% { transform: translateY(0px) rotate(0deg); } 
+            50% { transform: translateY(-12px) rotate(5deg); } 
+            100% { transform: translateY(0px) rotate(0deg); } 
+        }
+        @keyframes glowBtn {
+            0% { box-shadow: 0 0 5px rgba(242, 169, 0, 0.4); }
+            50% { box-shadow: 0 0 20px rgba(242, 169, 0, 0.9); }
+            100% { box-shadow: 0 0 5px rgba(242, 169, 0, 0.4); }
+        }
+        @keyframes waveBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* =========================================
+           HERO SECTION (CABECERA CLARA E INSTITUCIONAL)
+           ========================================= */
+        .hero {
+            width: 100%;
+            /* Fondo claro con gradiente animado sutil usando Turquesa claro y Mostaza claro */
+            background: linear-gradient(-45deg, #ffffff, #e0f2f1, #ffffff, #fff8e1);
+            background-size: 400% 400%;
+            animation: waveBg 12s ease infinite;
+            text-align: center;
+            padding: 70px 20px 40px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border-bottom: 8px solid var(--color-uni-turquesa); /* Línea divisoria en Turquesa */
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decoración de fondo flotante */
+        .hero::before {
+            content: "🎓 📚 🔬";
+            position: absolute;
+            font-size: 8rem;
+            opacity: 0.04;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            letter-spacing: 40px;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .hero h1 { 
+            font-size: clamp(2.5rem, 5vw, 4.5rem); 
+            color: var(--color-uni-turquesa);
+            margin: 0 0 10px 0; 
+            position: relative; 
+            z-index: 2; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+            font-weight: bold;
+        }
+        
+        .hero h3 { 
+            font-size: clamp(1.2rem, 3vw, 1.8rem); 
+            color: var(--color-uni-coral); /* Rojo Coral en el texto inferior Wayuunaiki */
+            margin: 0 0 5px 0; 
+            font-weight: bold; 
+            position: relative; 
+            z-index: 2;
+            letter-spacing: 1px;
+        }
+
+        .hero h4 {
+            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            color: var(--color-uni-mostaza); /* Mostaza/Dorado */
+            margin: 0 0 20px 0;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Filtros Interactivos */
+        .filtros { 
+            margin-top: 35px; 
+            display: flex; 
+            justify-content: center; 
+            gap: 15px; 
+            position: relative; 
+            z-index: 2;
+            flex-wrap: wrap;
+        }
+        .btn-filtro {
+            font-family: inherit; font-size: 1.1rem; padding: 12px 30px;
+            border: 2px solid var(--color-uni-turquesa); border-radius: 30px;
+            background: var(--color-blanco); color: var(--color-uni-turquesa); 
+            cursor: pointer; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .btn-filtro:hover {
+            transform: translateY(-3px);
+            background: var(--color-blanco);
+            border-color: var(--color-uni-mostaza);
+            color: var(--color-uni-mostaza);
+            box-shadow: 0 0 15px 2px rgba(242, 169, 0, 0.5); /* Efecto de borde dorado */
+        }
+        .btn-filtro.activo {
+            background: var(--color-uni-turquesa); color: var(--color-blanco);
+            border-color: var(--color-uni-mostaza);
+            box-shadow: 0 0 15px 2px rgba(242, 169, 0, 0.6); /* Efecto de borde dorado constante */
+        }
+
+        /* =========================================
+           CONTENEDOR DE CARTAS (GRID)
+           ========================================= */
+        .container {
+            width: 100%; max-width: 1250px; padding: 50px 20px;
+            min-height: 50vh;
+        }
+
+        .grid-aplicaciones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        /* =========================================
+           DISEÑO DE LA CARTA (INTERACTIVA Y DINÁMICA)
+           ========================================= */
+        .carta-app {
+            background: var(--color-blanco);
+            border-radius: var(--borde-radio);
+            overflow: hidden;
+            box-shadow: var(--sombra-suave);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 2px solid var(--color-gris-claro);
+            opacity: 0;
+            text-decoration: none; 
+            color: inherit;
+        }
+
+        .carta-app:hover {
+            transform: translateY(-12px);
+            border-color: var(--color-uni-mostaza); /* Borde dorado al hacer hover */
+            box-shadow: 0 0 20px 2px rgba(242, 169, 0, 0.5), var(--sombra-fuerte); /* Resplandor dorado + sombra inferior */
+            z-index: 10;
+        }
+
+        .carta-header {
+            padding: 25px 20px;
+            color: var(--color-blanco);
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-bottom: 3px solid rgba(0,0,0,0.05);
+        }
+
+        .carta-icono {
+            font-size: 4rem;
+            margin-bottom: 5px;
+            animation: float 4s ease-in-out infinite;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+            transition: transform 0.3s;
+        }
+        .carta-app:hover .carta-icono {
+            transform: scale(1.15) translateY(-5px);
+            animation-play-state: paused;
+        }
+
+        .carta-unidad {
+            position: absolute;
+            top: 15px; left: 15px;
+            background: rgba(255,255,255,0.95);
+            color: var(--color-texto);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .carta-tipo {
+            position: absolute;
+            top: 15px; right: 15px;
+            background: var(--color-blanco);
+            color: var(--color-texto);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .carta-body {
+            padding: 30px 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(180deg, rgba(255,255,255,1) 0%, #fafbfc 100%);
+        }
+
+        .carta-titulo {
+            font-size: 1.4rem;
+            margin: 0 0 15px 0;
+            color: var(--color-uni-negro);
+            line-height: 1.3;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .carta-desc {
+            font-size: 1.05rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            flex-grow: 1;
+            text-align: justify;
+        }
+
+        .btn-ingresar {
+            width: 100%;
+            padding: 15px;
+            text-align: center;
+            font-family: inherit;
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: var(--color-blanco);
+            border: none;
+            border-radius: 30px;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .carta-app:hover .btn-ingresar {
+            background: var(--color-uni-mostaza) !important;
+            color: var(--color-uni-negro) !important;
+            animation: glowBtn 1.5s infinite;
+            transform: scale(1.03);
+        }
+
+        /* =========================================
+           ELEMENTOS GLOBALES DE UI
+           ========================================= */
+        #conexion-status {
+            position: fixed; top: 0; left: 0; width: 100%; text-align: center;
+            padding: 6px; font-size: 0.85rem; font-weight: bold; z-index: 1000; color: white;
+            background-color: var(--color-uni-turquesa);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        #autor-footer {
+            margin-top: auto; padding: 25px; font-size: 1.1rem;
+            color: #7f8c8d; text-align: center; width: 100%;
+            background: #fff; border-top: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Indicador de Red -->
+    <div id="conexion-status">🌐 Plataforma Autónoma Operativa</div>
+
+    <!-- Cabecera Hero (Clara e Institucional) -->
+    <div class="hero">
+        <!-- Turquesa -->
+        <h1>UNIVERSIDAD DE LA GUAJIRA</h1>
+        
+        <!-- Coral -->
+        <h3>SHIKII EKIRAJIA PÜLEE WAJIIRA</h3>
+        
+        <!-- Dorado -->
+        <h4>Seminario de Investigación I</h4>
+        
+        <div class="filtros">
+            <button class="btn-filtro activo" onclick="filtrarApps('todas', this)">🎓 Todas las Misiones</button>
+            <button class="btn-filtro" onclick="filtrarApps('general', this)">🌎 Enfoque General</button>
+            <button class="btn-filtro" onclick="filtrarApps('tributaria', this)">💼 Gerencia Tributaria</button>
+        </div>
+    </div>
+
+    <!-- Contenedor del Grid -->
+    <div class="container">
+        <div class="grid-aplicaciones" id="grid-aplicaciones">
+            <!-- Las tarjetas se inyectarán aquí vía JavaScript -->
+        </div>
+    </div>
+
+    <!-- Autor y Libre Distribución -->
+    <div id="autor-footer">
+        <strong style="color: var(--color-uni-turquesa);">Desarrollado por:</strong> Aslin Gonzalo Botello Plata 🧑‍🏫<br>
+        <span style="font-size: 0.95rem;">Plataforma Gamificada de Aprendizaje Autónomo - <strong>De libre distribución.</strong></span>
+    </div>
+
+    <!-- ==========================================
+         LÓGICA JAVASCRIPT (BASE DE DATOS Y RENDER)
+         ========================================== -->
+    <script>
+        // --- 1. BASE DE DATOS DE LAS 10 APLICACIONES ---
+        const appsData = [
+            // UNIDAD 1
+            {
+                unidad: 1,
+                etiquetaU: "Unidad 1",
+                tipo: "general",
+                etiquetaT: "General",
+                icono: "🩺",
+                color: "var(--color-u1)", 
+                titulo: "El Problema de Investigación y sus Elementos",
+                desc: "Aplicación gamificada (offline-first). 6 misiones base: Diagnóstico/árbol del problema, construcción de objetivo general, clasificación del marco, identificación de variables, balance metodológico y alcance.",
+                url: "https://htmlpreview.github.io/?https://raw.githubusercontent.com/Aslin-G/SeminarioI_U1.1/main/index.html"
+            },
+            {
+                unidad: 1,
+                etiquetaU: "Unidad 1",
+                tipo: "tributaria",
+                etiquetaT: "Tributaria",
+                icono: "💼",
+                color: "var(--color-u1)",
+                titulo: "Problema de Investigación: Gerencia Tributaria",
+                desc: "Plataforma interactiva para formular problemas en contexto tributario. Misiones: Diagnóstico, delimitación, pregunta de investigación, objetivos, justificación y viabilidad del estudio fiscal.",
+                url: "https://htmlpreview.github.io/?https://raw.githubusercontent.com/Aslin-G/SeminarioI_U1.2/main/index.html"
+            },
+            // UNIDAD 2
+            {
+                unidad: 2,
+                etiquetaU: "Unidad 2",
+                tipo: "general",
+                etiquetaT: "General",
+                icono: "🎯",
+                color: "var(--color-u2)", 
+                titulo: "Objetivos de la Investigación",
+                desc: "Domina la formulación científica. Resuelve el cirujano de objetivos, aplica la Taxonomía de Bloom, navega por el campo minado de verbos prohibidos y comprueba tu lógica metodológica.",
+                url: "https://htmlpreview.github.io/?https://raw.githubusercontent.com/Aslin-G/SeminarioI_U2.1/main/index.html" 
+            },
+            {
+                unidad: 2,
+                etiquetaU: "Unidad 2",
+                tipo: "tributaria",
+                etiquetaT: "Tributaria",
+                icono: "📈",
+                color: "var(--color-u2)",
+                titulo: "Objetivos en Contexto Tributario",
+                desc: "Redacta propósitos investigativos para el ámbito fiscal. Incluye misiones de ensamblaje estructural, filtro de objetivos específicos y validación con metodología SMART.",
+                url: "https://htmlpreview.github.io/?https://raw.githubusercontent.com/Aslin-G/SeminarioI_U2.2/main/index.html"
+            },
+            // UNIDAD 3
+            {
+                unidad: 3,
+                etiquetaU: "Unidad 3",
+                tipo: "general",
+                etiquetaT: "General",
+                icono: "📚",
+                color: "var(--color-u3)", 
+                titulo: "El Marco Referencial",
+                desc: "Clasifica componentes teóricos, usa el radar de fuentes primarias vs secundarias, arma el rompecabezas estructural de antecedentes y actúa como juez de integridad académica.",
+                url: "https://htmlpreview.github.io/?https://raw.githubusercontent.com/Aslin-G/SeminarioI_U3.1/main/index.html"
+            },
+            {
+                unidad: 3,
+                etiquetaU: "Unidad 3",
+                tipo: "tributaria",
+                etiquetaT: "Tributaria",
+                icono: "⚖️",
+                color: "var(--color-u3)",
+                titulo: "Marco Referencial y Normativo Tributario",
+                desc: "Aprende a estructurar el sustento teórico y legal de tu tesis. Incluye ejercicios intensivos sobre el Marco Legal, Histórico y la correcta citación de normas y leyes contables.",
+                url: "https://htmlpreview.github.io/?https://raw.githubusercontent.com/Aslin-G/SeminarioI_U3.2/main/index.html"
+            },
+            // UNIDAD 4
+            {
+                unidad: 4,
+                etiquetaU: "Unidad 4",
+                tipo: "general",
+                etiquetaT: "General",
+                icono: "🧬",
+                color: "var(--color-u4)", 
+                titulo: "Sistema de Variables",
+                desc: "Minijuegos interactivos de operacionalización: El Reactor (Causa y Efecto), Clasificador Express (Tinder style), Campo minado de variables extrañas y el memorama de indicadores.",
+                url: "https://htmlpreview.github.io/?https://raw.githubusercontent.com/Aslin-G/SeminarioI_U4.1/main/index.html"
+            },
+            {
+                unidad: 4,
+                etiquetaU: "Unidad 4",
+                tipo: "tributaria",
+                etiquetaT: "Tributaria",
+                icono: "📊",
+                color: "var(--color-u4)",
+                titulo: "Variables en la Gerencia Tributaria",
+                desc: "Aplica la cascada de operacionalización en fenómenos fiscales (ej. Evasión, Recaudación). Distingue escalas de medición e indicadores financieros en investigaciones de alto rigor.",
+                url: "https://htmlpreview.github.io/?https://raw.githubusercontent.com/Aslin-G/SeminarioI_U4.2/main/index.html"
+            },
+            // UNIDAD 5
+            {
+                unidad: 5,
+                etiquetaU: "Unidad 5",
+                tipo: "general",
+                etiquetaT: "General",
+                icono: "🧭",
+                color: "var(--color-u5)", 
+                titulo: "Enfoques Cuantitativo y Cualitativo",
+                desc: "6 retos metodológicos: Cinta de tiempo bajo presión, decodificador hacker, laberinto de decisiones de diseño, radar de herramientas de recolección y la licuadora mixta (triangulación).",
+                url: "https://htmlpreview.github.io/?https://raw.githubusercontent.com/Aslin-G/SeminarioI_U5.1/main/index.html"
+            },
+            {
+                unidad: 5,
+                etiquetaU: "Unidad 5",
+                tipo: "tributaria",
+                etiquetaT: "Tributaria",
+                icono: "🏛️",
+                color: "var(--color-u5)",
+                titulo: "Enfoques Metodológicos (Gerencia Tributaria)",
+                desc: "Aplicativo enfocado en paradigmas mixtos y cuantitativos para auditoría y gerencia tributaria. Retos avanzados de diseño, deducción lógica y evaluación de instrumentos financieros.",
+                url: "https://htmlpreview.github.io/?https://raw.githubusercontent.com/Aslin-G/SeminarioI_U5.2/main/index.html"
+            }
+        ];
+
+        // --- 2. MOTOR DE RENDERIZADO DE LAS CARTAS ---
+        const grid = document.getElementById('grid-aplicaciones');
+
+        function renderizarApps(filtro) {
+            grid.innerHTML = ''; 
+            
+            let delay = 0;
+
+            appsData.forEach((app) => {
+                if (filtro !== 'todas' && app.tipo !== filtro) return;
+
+                const linkApp = document.createElement('a');
+                linkApp.href = app.url;
+                linkApp.target = "_blank"; 
+                linkApp.className = 'carta-app';
+                
+                // Animación de entrada en cascada
+                linkApp.style.animation = `fadeInDown 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) ${delay}s forwards`;
+                
+                // Estructura interna de la carta (gradiente negro-turquesa oscuro para contraste de íconos)
+                linkApp.innerHTML = `
+                    <div class="carta-header" style="background: linear-gradient(135deg, ${app.color}, var(--color-uni-negro));">
+                        <span class="carta-unidad" style="color: ${app.color}">${app.etiquetaU}</span>
+                        <span class="carta-tipo" style="color: ${app.color}">${app.etiquetaT}</span>
+                        <div class="carta-icono">${app.icono}</div>
+                    </div>
+                    <div class="carta-body">
+                        <h3 class="carta-titulo" style="color: ${app.color}">${app.titulo}</h3>
+                        <p class="carta-desc">${app.desc}</p>
+                        <div class="btn-ingresar" style="background: ${app.color};">
+                            Ingresar a la Misión 🚀
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(linkApp);
+                delay += 0.08; 
+            });
+        }
+
+        // --- 3. GESTIÓN DE FILTROS ---
+        function filtrarApps(tipo, botonPresionado) {
+            // Cambiar clase activa en botones
+            const botones = document.querySelectorAll('.btn-filtro');
+            botones.forEach(btn => btn.classList.remove('activo'));
+            botonPresionado.classList.add('activo');
+
+            // Ocultar suavemente el grid actual antes de repintar
+            grid.style.opacity = 0;
+            setTimeout(() => {
+                renderizarApps(tipo);
+                grid.style.opacity = 1;
+            }, 300);
+        }
+
+        // --- 4. CONTROL DE RED ---
+        function verificarRed() {
+            const banner = document.getElementById('conexion-status');
+            if(navigator.onLine) {
+                banner.innerText = '🌐 Portal Institucional Operativo (Conectado)';
+                banner.style.backgroundColor = 'var(--color-uni-turquesa)';
+            } else {
+                banner.innerText = '⚡ Portal Institucional Operativo (Modo Offline Autónomo)';
+                banner.style.backgroundColor = 'var(--color-uni-coral)';
+            }
+        }
+        window.addEventListener('online', verificarRed);
+        window.addEventListener('offline', verificarRed);
+        verificarRed();
+
+        // --- INICIALIZACIÓN ---
+        window.onload = () => {
+            grid.style.transition = 'opacity 0.3s ease';
+            renderizarApps('todas');
+        };
+
+    </script>
+</body>
+</html>
